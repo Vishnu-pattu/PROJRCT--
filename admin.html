@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Admin Dashboard</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f4f4;
+padding:30px;
+}
+
+h2{
+text-align:center;
+margin-bottom:30px;
+}
+
+table{
+width:90%;
+margin:auto;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+padding:12px;
+border:1px solid #ccc;
+text-align:center;
+}
+
+th{
+background:#2e7d32;
+color:white;
+}
+
+tr:nth-child(even){
+background:#f2f2f2;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Admin Dashboard</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Farmer</th>
+<th>Phone</th>
+<th>Crop</th>
+<th>Area</th>
+<th>Water Required</th>
+<th>Irrigation Time</th>
+
+</tr>
+
+</thead>
+
+<tbody id="farmerTable">
+
+<tr>
+<td colspan="6">Loading...</td>
+</tr>
+
+</tbody>
+
+</table>
+
+
+
+<script>
+
+// load farmer data
+
+fetch("/api/farmers")
+
+.then(response => response.json())
+
+.then(data => {
+
+let html=""
+
+data.forEach(farmer => {
+
+html += `
+
+<tr>
+
+<td>${farmer.name ? farmer.name : "-"}</td>
+<td>${farmer.phone ? farmer.phone : "-"}</td>
+<td>${farmer.crop ? farmer.crop : "-"}</td>
+<td>${farmer.area ? farmer.area : "-"}</td>
+<td>${farmer.waterRequired ? farmer.waterRequired : "-"}</td>
+<td>${farmer.scheduleTime ? farmer.scheduleTime : "-"}</td>
+
+</tr>
+
+`
+
+})
+
+document.getElementById("farmerTable").innerHTML = html
+
+})
+
+.catch(error => {
+
+document.getElementById("farmerTable").innerHTML =
+"<tr><td colspan='6'>Error loading data</td></tr>"
+
+console.log(error)
+
+})
+
+</script>
+
+</body>
+
+</html>
